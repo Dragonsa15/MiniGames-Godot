@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpyqw5a27wo7s"]
+
+[ext_resource type="PackedScene" uid="uid://bvv6xdw7c7f14" path="res://Scenes/high_level_ui.tscn" id="1_arx0n"]
+
+[node name="HighLevelExample" type="Node2D"]
+
+[node name="HighLevelUI" parent="." instance=ExtResource("1_arx0n")]

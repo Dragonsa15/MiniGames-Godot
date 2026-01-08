@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3 uid="uid://crntgujdbumbo"]
+
+[ext_resource type="Texture2D" uid="uid://bis4xoeo5mt5y" path="res://Assets/RollBoard.jpg" id="1_7p6n4"]
+
+[node name="DiceRollPlatform" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(7.3035717, 7.303571)
+texture = ExtResource("1_7p6n4")
+
+[node name="Control" type="Control" parent="Sprite2D"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -84.0
+offset_right = -149.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Sprite2D/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -37.5
+offset_top = -71.0
+offset_right = 37.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 40
+
+[node name="Button" type="Button" parent="Sprite2D/Control/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 16
+text = "Roll Dice"

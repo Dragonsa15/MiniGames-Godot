@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkbig3dm6as3x"]
+
+[ext_resource type="Script" uid="uid://crw0u2onfn7rx" path="res://Scripts/level.gd" id="1_vsvp5"]
+[ext_resource type="PackedScene" uid="uid://hn1mi7wttnri" path="res://Scenes/board.tscn" id="2_8rbpu"]
+[ext_resource type="PackedScene" uid="uid://bvv6xdw7c7f14" path="res://Scenes/high_level_ui.tscn" id="3_8rbpu"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_vsvp5")
+
+[node name="Board" parent="." instance=ExtResource("2_8rbpu")]
+position = Vector2(640, 640)
+
+[node name="HighLevelUI" parent="." instance=ExtResource("3_8rbpu")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_right = 1281.0
+offset_bottom = 1280.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -74.5
+offset_top = -113.0
+offset_right = 74.5
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 0
+theme_override_constants/margin_bottom = 60
+
+[node name="Button" type="Button" parent="Control/MarginContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 1
+theme_override_font_sizes/font_size = 32
+text = "Start Roll"
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.5
+offset_right = 74.5
+offset_bottom = 141.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer2"]
+layout_mode = 2
+
+[node name="DiceRollNumbers" type="Label" parent="Control/MarginContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Dice Rolls : "
+
+[node name="PlayerColorLabel" type="Label" parent="Control/MarginContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="piece_selected" from="Board" to="." method="_on_board_piece_selected"]
+[connection signal="pressed" from="Control/MarginContainer/Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://clb4fyows6a3c"]
+
+[ext_resource type="Script" uid="uid://c31y2qhxhs6uy" path="res://Scripts/Piece/piece.gd" id="1_8q0ws"]
+[ext_resource type="Script" uid="uid://bl03tt66l30fy" path="res://Scripts/Piece/piece_area2d.gd" id="2_qtafc"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1pt15"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fnypl"]
+radius = 22.022715
+
+[node name="Node2D" type="Node2D" groups=["pieces"]]
+script = ExtResource("1_8q0ws")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = SubResource("PlaceholderTexture2D_1pt15")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D"]
+script = ExtResource("2_qtafc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+shape = SubResource("CircleShape2D_fnypl")
+
+[connection signal="input_event" from="Sprite2D/Area2D" to="Sprite2D/Area2D" method="_on_input_event"]

@@ -1,0 +1,129 @@
+[gd_scene load_steps=9 format=3 uid="uid://hn1mi7wttnri"]
+
+[ext_resource type="Script" uid="uid://bvssf3ntai2nt" path="res://Scripts/Board/board.gd" id="1_twe5h"]
+[ext_resource type="Texture2D" uid="uid://bavmn1gth6e5j" path="res://Assets/ludo_board.png" id="2_8l818"]
+[ext_resource type="PackedScene" uid="uid://clb4fyows6a3c" path="res://Scenes/Piece.tscn" id="2_jqgjh"]
+[ext_resource type="Texture2D" uid="uid://bdj1nymivyhi" path="res://Assets/red_piece.png" id="2_vf5bc"]
+[ext_resource type="Texture2D" uid="uid://bv07sxdqc5evb" path="res://Assets/green_piece.png" id="3_mgc1s"]
+[ext_resource type="Texture2D" uid="uid://de81negieg6wn" path="res://Assets/blue_piece.png" id="4_rq8yp"]
+[ext_resource type="Texture2D" uid="uid://cbltd2i88hopm" path="res://Assets/yellow_piece.png" id="5_tngv2"]
+
+[sub_resource type="Curve2D" id="Curve2D_c4ttu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -310, -60, 0, 0, 0, 0, -260, -60, 0, 0, 0, 0, -211, -60, 0, 0, 0, 0, -163, -60, 0, 0, 0, 0, -115, -60, 0, 0, 0, 0, -60, -114, 0, 0, 0, 0, -60, -164, 0, 0, 0, 0, -60, -211, 0, 0, 0, 0, -60, -260, 0, 0, 0, 0, -60, -311, 0, 0, 0, 0, -60, -361, 0, 0, 0, 0, 0, -362, 0, 0, 0, 0, 60, -362, 0, 0, 0, 0, 60, -310, 0, 0, 0, 0, 60, -263, 0, 0, 0, 0, 60, -208, 0, 0, 0, 0, 60, -163, 0, 0, 0, 0, 60, -117, 0, 0, 0, 0, 111, -60, 0, 0, 0, 0, 164, -60, 0, 0, 0, 0, 212, -60, 0, 0, 0, 0, 261, -60, 0, 0, 0, 0, 312, -60, 0, 0, 0, 0, 360, -60, 0, 0, 0, 0, 360, 0, 0, 0, 0, 0, 361, 58, 0, 0, 0, 0, 310, 59, 0, 0, 0, 0, 260, 59, 0, 0, 0, 0, 213, 59, 0, 0, 0, 0, 164, 59, 0, 0, 0, 0, 113, 59, 0, 0, 0, 0, 59, 113, 0, 0, 0, 0, 60, 161, 0, 0, 0, 0, 59, 212, 0, 0, 0, 0, 60, 262, 0, 0, 0, 0, 60, 310, 0, 0, 0, 0, 62, 361, 0, 0, 0, 0, 0, 359, 0, 0, 0, 0, -59, 360, 0, 0, 0, 0, -59, 309, 0, 0, 0, 0, -59, 260, 0, 0, 0, 0, -59, 210, 0, 0, 0, 0, -60, 160, 0, 0, 0, 0, -59, 115, 0, 0, 0, 0, -115, 61, 0, 0, 0, 0, -163, 61, 0, 0, 0, 0, -213, 63, 0, 0, 0, 0, -261, 62, 0, 0, 0, 0, -309, 61, 0, 0, 0, 0, -364, 62, 0, 0, 0, 0, -365, 1, 0, 0, 0, 0, -306.95224, 1.3719788, 0, 0, 0, 0, -261.4977, 1.3719788, 0, 0, 0, 0, -210.25804, -0.2809143, 0, 0, 0, 0, -163.1506, -1.1073608, 0, 0, 0, 0, -111.91095, 1.3719788, 0, 0, 0, 0, -41, 1)
+}
+point_count = 57
+
+[node name="Board" type="Node2D"]
+script = ExtResource("1_twe5h")
+
+[node name="BoardSprite" type="Sprite2D" parent="."]
+scale = Vector2(1.2292229, 1.229223)
+texture = ExtResource("2_8l818")
+
+[node name="RedPieces" type="Node2D" parent="."]
+
+[node name="Node2D" parent="RedPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-290, -290)
+piece_texture = ExtResource("2_vf5bc")
+
+[node name="Node2D2" parent="RedPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-190, -290)
+piece_texture = ExtResource("2_vf5bc")
+
+[node name="Node2D3" parent="RedPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-290, -190)
+piece_texture = ExtResource("2_vf5bc")
+
+[node name="Node2D4" parent="RedPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-191, -191)
+piece_texture = ExtResource("2_vf5bc")
+
+[node name="GreenPieces" type="Node2D" parent="."]
+
+[node name="Node2D" parent="GreenPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(191, -289)
+piece_color = "Green"
+piece_texture = ExtResource("3_mgc1s")
+
+[node name="Node2D2" parent="GreenPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(289, -288)
+piece_color = "Green"
+piece_texture = ExtResource("3_mgc1s")
+
+[node name="Node2D3" parent="GreenPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(191, -190)
+piece_color = "Green"
+piece_texture = ExtResource("3_mgc1s")
+
+[node name="Node2D4" parent="GreenPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(289, -190)
+piece_color = "Green"
+piece_texture = ExtResource("3_mgc1s")
+
+[node name="BluePieces" type="Node2D" parent="."]
+
+[node name="Node2D" parent="BluePieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-290, 192)
+piece_color = "Blue"
+piece_texture = ExtResource("4_rq8yp")
+
+[node name="Node2D2" parent="BluePieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-190, 192)
+piece_color = "Blue"
+piece_texture = ExtResource("4_rq8yp")
+
+[node name="Node2D3" parent="BluePieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-290, 290)
+piece_color = "Blue"
+piece_texture = ExtResource("4_rq8yp")
+
+[node name="Node2D4" parent="BluePieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(-190, 290)
+piece_color = "Blue"
+piece_texture = ExtResource("4_rq8yp")
+
+[node name="YellowPieces" type="Node2D" parent="."]
+
+[node name="Node2D" parent="YellowPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(191, 191)
+piece_color = "Yellow"
+piece_texture = ExtResource("5_tngv2")
+
+[node name="Node2D2" parent="YellowPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(289, 191)
+piece_color = "Yellow"
+piece_texture = ExtResource("5_tngv2")
+
+[node name="Node2D3" parent="YellowPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(190, 289)
+piece_color = "Yellow"
+piece_texture = ExtResource("5_tngv2")
+
+[node name="Node2D4" parent="YellowPieces" instance=ExtResource("2_jqgjh")]
+position = Vector2(289, 290)
+piece_color = "Yellow"
+piece_texture = ExtResource("5_tngv2")
+
+[node name="RedPath2D" type="Path2D" parent="."]
+z_index = 1
+y_sort_enabled = true
+curve = SubResource("Curve2D_c4ttu")
+
+[node name="BluePath2D" type="Path2D" parent="."]
+z_index = 1
+y_sort_enabled = true
+rotation = -1.5707964
+curve = SubResource("Curve2D_c4ttu")
+
+[node name="YellowPath2D" type="Path2D" parent="."]
+z_index = 1
+y_sort_enabled = true
+rotation = -3.1415927
+curve = SubResource("Curve2D_c4ttu")
+
+[node name="GreenPath2D" type="Path2D" parent="."]
+z_index = 1
+y_sort_enabled = true
+rotation = -4.712389
+curve = SubResource("Curve2D_c4ttu")
